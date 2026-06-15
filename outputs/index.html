@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Productivity dashboard</p>
+        <h1>Smart To-Do List</h1>
+        <p class="header-copy">Plan, prioritize, and track every task with a fast local-first workflow.</p>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle__text">Dark</span>
+      </button>
+    </header>
+
+    <main class="app-grid">
+      <section class="panel task-composer" aria-labelledby="composerTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Create task</p>
+            <h2 id="composerTitle">Add a new item</h2>
+          </div>
+        </div>
+
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <input type="hidden" id="taskId">
+
+          <label class="field field--full" for="taskTitle">
+            <span>Task title</span>
+            <input id="taskTitle" type="text" maxlength="90" placeholder="Example: Finish JavaScript assignment">
+          </label>
+
+          <label class="field field--full" for="taskNotes">
+            <span>Notes</span>
+            <textarea id="taskNotes" rows="4" maxlength="360" placeholder="Add details, links, or reminders"></textarea>
+          </label>
+
+          <label class="field" for="taskCategory">
+            <span>Category</span>
+            <select id="taskCategory">
+              <option>Study</option>
+              <option>Work</option>
+              <option>Personal</option>
+              <option>Shopping</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label class="field" for="taskPriority">
+            <span>Priority</span>
+            <select id="taskPriority">
+              <option>High</option>
+              <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </label>
+
+          <label class="field field--full" for="taskDueDate">
+            <span>Due date</span>
+            <input id="taskDueDate" type="date">
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" id="submitTask" type="submit">Add task</button>
+            <button class="btn btn--ghost" id="cancelEdit" type="button" hidden>Cancel edit</button>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="dashboard" aria-label="Task dashboard">
+        <article class="metric-card">
+          <span>Total Tasks</span>
+          <strong id="totalTasks">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Completed</span>
+          <strong id="completedTasks">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Pending</span>
+          <strong id="pendingTasks">0</strong>
+        </article>
+        <article class="metric-card metric-card--wide">
+          <div>
+            <span>Completion</span>
+            <strong id="completionPercent">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel tasks-panel">
+        <div class="section-heading section-heading--tasks">
+          <div>
+            <p class="eyebrow">Task manager</p>
+            <h2>Your tasks</h2>
+          </div>
+          <button class="btn btn--danger" id="clearCompleted" type="button">Clear completed</button>
+        </div>
+
+        <div class="toolbar" aria-label="Task search and filters">
+          <label class="search-box" for="searchInput">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search tasks instantly">
+          </label>
+
+          <div class="segmented-control" role="group" aria-label="Filter tasks">
+            <button class="segment active" type="button" data-filter="all">All</button>
+            <button class="segment" type="button" data-filter="completed">Completed</button>
+            <button class="segment" type="button" data-filter="pending">Pending</button>
+          </div>
+
+          <label class="sort-select" for="sortSelect">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="dueDate">Due Date</option>
+              <option value="priority">Priority</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-state__icon" aria-hidden="true">✓</div>
+          <h3>No tasks found</h3>
+          <p>Add a task or adjust your search and filters to see items here.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
